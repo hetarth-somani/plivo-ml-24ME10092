@@ -1,0 +1,20 @@
+# Virtual environments
+env/
+venv/
+.venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Datasets and large data folders
+eot_handout/
+eot_data/
+*.wav
+
+# IDEs and OS files
+.vscode/
+.idea/
+.DS_Store
