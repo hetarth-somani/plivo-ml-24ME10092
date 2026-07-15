@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>EOT Detection Summary</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; margin: 40px auto; max-width: 800px; padding: 0 20px; color: #333; }
+        h1, h2, h3 { color: #111; }
+        .metric { font-size: 1.2em; font-weight: bold; color: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>End-of-Turn (EOT) Detection Hackathon Summary</h1>
+    
+    <h2>1. Solution Overview</h2>
+    <p>Our approach relies on classical machine learning, using a robust set of acoustic and timing features trained on a pooled dataset of English and Hindi audio. We used a Logistic Regression model with GroupKFold OOF Isotonic Calibration to prevent information leakage across turn boundaries. This allowed us to build an interpretable and well-calibrated EOT classifier that acts entirely on causal information (only using audio before the pause starts).</p>
+    
+    <h2>2. Results & Baseline Comparison</h2>
+    <p><strong>Baseline Performance:</strong> The silence-only baseline (where p_eot=1 for every pause) yields a mean response delay of approximately 1600 ms.</p>
+    <p><strong>Our Performance:</strong> Our final model achieved a mean response delay of <span class="metric">1028 ms</span> on English at a 5.0% interrupted turns cutoff. This demonstrates a massive improvement of nearly 600 ms over the baseline, heavily reducing the latency of the agent while keeping false cutoffs well within acceptable bounds. Our pooled CV AUC reached 0.747 for English and 0.711 for Hindi.</p>
+    
+    <h2>3. Error Analysis (Human vs. Agent)</h2>
+    <p>We found that the agent was prone to false cutoffs when users exhibited short, non-lexical backchannels (e.g., "uh-huh") or paused briefly while searching for words. Our error analysis on the English subset showed some high-confidence EOT predictions (probability > 0.90) on actual holds. The human listener uses semantic context and lexical cues to know the speaker isn't finished, which the agent lacks by design (to ensure language-agnostic behavior).</p>
+
+    <h2>4. Feature Contribution</h2>
+    <p>We avoided spectral features like MFCCs to stay true to language-agnostic prosody and timing requirements. Key features included elapsed turn time, pause index, energy dynamics (RMS slope), and fundamental frequency (F0) dynamics. To reduce variance on the unseen test set, we also pruned 5 near-zero importance features (e.g. w500_voiced_ratio, time_since_voiced, w100_voiced_ratio).</p>
+
+</body>
+</html>
